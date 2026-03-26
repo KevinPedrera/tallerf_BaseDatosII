@@ -1,0 +1,57 @@
+<div class="max-w-7xl mx-auto">
+  <header class="mb-10">
+    <p class="text-orange-600 font-bold text-sm tracking-widest uppercase mb-1">Dashboard Analítico</p>
+    <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 tracking-tight selection:bg-gray-900 selection:text-white">
+      Estadísticas Globales
+    </h1>
+  </header>
+
+  <div class="bg-white border border-orange-100 rounded-3xl p-6 mb-8 flex flex-wrap gap-4 items-center shadow-lg shadow-orange-500/5">
+    <span class="text-gray-700 font-medium">Filtros:</span>
+    
+    <select (change)="filtrarPorGenero($event)" class="bg-gray-50 text-gray-900 border border-gray-200 rounded-xl text-sm px-4 py-2 flex-1 md:flex-none outline-none focus:ring-orange-500 focus:border-orange-500 transition-colors">
+      <option value="todos">Todos los géneros</option>
+      <option value="acoustic">Acoustic</option>
+      <option value="pop">Pop</option>
+      <option value="rock">Rock</option>
+    </select>
+
+    <select (change)="cambiarGrafica($event)" class="bg-gray-50 text-gray-900 border border-gray-200 rounded-xl text-sm px-4 py-2 flex-1 md:flex-none outline-none focus:ring-orange-500 focus:border-orange-500 transition-colors">
+      <option value="todas">Ver Todas</option>
+      <option value="artistas">Top Artistas</option>
+      <option value="generos">Distribución de Géneros</option>
+      <option value="energia">Energía y Bailabilidad</option>
+    </select>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    
+    @if(graficaActual === 'todas' || graficaActual === 'artistas') {
+    <div class="bg-gray-50 border border-gray-100 rounded-3xl p-5 h-[400px] flex flex-col shadow-lg shadow-orange-500/5">
+      <h3 class="text-gray-900 font-bold mb-4">Top Artistas por Popularidad</h3>
+      <div class="flex-1 bg-white rounded-2xl flex items-center justify-center border border-dashed border-gray-200 overflow-hidden">
+        <iframe [src]="chartArtistasUrl" width="100%" height="100%" frameborder="0" style="border: none;"></iframe>
+      </div>
+    </div>
+    }
+
+    @if(graficaActual === 'todas' || graficaActual === 'generos') {
+    <div class="bg-gray-50 border border-gray-100 rounded-3xl p-5 h-[400px] flex flex-col shadow-lg shadow-orange-500/5">
+      <h3 class="text-gray-900 font-bold mb-4">Distribución de Géneros</h3>
+      <div class="flex-1 bg-white rounded-2xl flex items-center justify-center border border-dashed border-gray-200 overflow-hidden">
+        <iframe [src]="chartGenerosUrl" width="100%" height="100%" frameborder="0" style="border: none;"></iframe>
+      </div>
+    </div>
+    }
+
+    @if(graficaActual === 'todas' || graficaActual === 'energia') {
+    <div class="bg-gray-50 border border-gray-100 rounded-3xl p-5 h-[400px] md:col-span-2 flex flex-col shadow-lg shadow-orange-500/5">
+      <h3 class="text-gray-900 font-bold mb-4">Niveles de Energía y Bailabilidad</h3>
+      <div class="flex-1 bg-white rounded-2xl flex items-center justify-center border border-dashed border-gray-200 overflow-hidden">
+        <iframe [src]="chartEnergiaUrl" width="100%" height="100%" frameborder="0" style="border: none;"></iframe>
+      </div>
+    </div>
+    }
+
+  </div>
+</div>
